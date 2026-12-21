@@ -1,0 +1,19 @@
+<section id="sebrae-campanhas-ia" aria-labelledby="campanha-titulo">
+<style>
+#sebrae-campanhas-ia{font:inherit;max-width:760px;margin:24px auto;padding:24px;background:#f5faf7;border:1px solid #c9dfd3;border-radius:16px;color:#183b2d}#sebrae-campanhas-ia *{box-sizing:border-box}#sebrae-campanhas-ia label{display:block;margin:14px 0 6px;font-weight:600}#sebrae-campanhas-ia input,#sebrae-campanhas-ia textarea{width:100%;padding:12px;border:1px solid #789a89;border-radius:7px;font:inherit}#sebrae-campanhas-ia button{margin-top:16px;padding:12px 20px;border:0;border-radius:8px;background:#087b52;color:white;font:inherit;cursor:pointer}#sebrae-campanhas-ia button:disabled{opacity:.65}#sebrae-campanhas-ia button:focus-visible,#sebrae-campanhas-ia input:focus-visible,#sebrae-campanhas-ia textarea:focus-visible{outline:3px solid #f2b632;outline-offset:2px}#campanha-resultado{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;margin-top:18px}
+</style>
+<h2 id="campanha-titulo">Planeje sua campanha com inteligência artificial</h2>
+<p>Escolha uma data comemorativa e receba sugestões de ações comerciais para seu negócio.</p>
+<form id="campanha-form">
+<label for="campanha-segmento">Segmento do negócio</label><input id="campanha-segmento" maxlength="120" required placeholder="Ex.: salão de beleza">
+<label for="campanha-data">Data comemorativa</label><input id="campanha-data" maxlength="120" required placeholder="Ex.: Dia das Mães">
+<label for="campanha-objetivo">O que deseja alcançar?</label><textarea id="campanha-objetivo" maxlength="1500" required placeholder="Ex.: aumentar as vendas pelo WhatsApp"></textarea>
+<label for="campanha-orcamento">Orçamento (opcional)</label><input id="campanha-orcamento" maxlength="100" placeholder="Ex.: R$ 300">
+<button type="submit" id="campanha-enviar">Gerar minha campanha com IA</button>
+</form>
+<div id="campanha-resultado" role="status" aria-live="polite"></div>
+<p><a href="https://es.loja.sebrae.com.br/" target="_blank" rel="noopener noreferrer">Conheça as soluções da Loja Sebrae/ES</a></p>
+<script>
+(()=>{const root=document.getElementById('sebrae-campanhas-ia');if(root.dataset.ready)return;root.dataset.ready='1';const form=root.querySelector('#campanha-form'),out=root.querySelector('#campanha-resultado'),btn=root.querySelector('#campanha-enviar');form.addEventListener('submit',async e=>{e.preventDefault();btn.disabled=true;out.textContent='Gerando planejamento...';const dados={segmento:root.querySelector('#campanha-segmento').value,data:root.querySelector('#campanha-data').value,objetivo:root.querySelector('#campanha-objetivo').value,orcamento:root.querySelector('#campanha-orcamento').value};try{const r=await fetch('/api/planejar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(dados)});const j=await r.json();if(!r.ok)throw Error(j.erro||'Serviço indisponível');out.textContent=j.plano||'Não houve resposta.'}catch(err){out.textContent='Não foi possível gerar a campanha: '+err.message}finally{btn.disabled=false}})})();
+</script>
+</section>
